@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}404 - Page Not Found{% endblock %}
+
+{% block content %}
+<div class="error-page-wrapper" style="min-height: calc(100vh - 72px); display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden; background: radial-gradient(circle at 30% 20%, rgba(79, 70, 229, 0.1) 0%, transparent 40%), radial-gradient(circle at 70% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);">
+    <!-- Animated Orbs -->
+    <div class="orb orb-1" style="position: absolute; top: 10%; left: 15%; width: 300px; height: 300px; background: var(--indigo-600); filter: blur(100px); opacity: 0.1; animation: float 10s infinite alternate;"></div>
+    <div class="orb orb-2" style="position: absolute; bottom: 10%; right: 15%; width: 400px; height: 400px; background: var(--teal-500); filter: blur(120px); opacity: 0.1; animation: float 12s infinite alternate-reverse;"></div>
+
+    <div class="card glass animate-up" style="max-width: 600px; padding: 4rem; text-align: center; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(20px); z-index: 10; border-radius: var(--radius-2xl);">
+        <div style="position: relative; display: inline-block;">
+            <h1 style="font-size: 8rem; font-weight: 800; background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin: 0; line-height: 1; letter-spacing: -4px;">404</h1>
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 120%; height: 60%; background: var(--indigo-500); filter: blur(60px); opacity: 0.15; z-index: -1;"></div>
+        </div>
+        
+        <h2 style="font-size: 2.25rem; color: #fff; margin: 1rem 0 1.5rem; font-weight: 700;">Lost in Space?</h2>
+        <p style="color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 3rem; line-height: 1.7;">
+            The learning path you're looking for doesn't exist. Maybe it was moved to another dimension, or simply deleted by a rogue AI.
+        </p>
+        
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="{{ url_for('index') }}" class="btn btn-lg btn-primary" style="padding: 1rem 2rem; border-radius: var(--radius-full); display: flex; align-items: center; gap: 0.75rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                Back to Earth
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-lg btn-outline" style="padding: 1rem 2rem; border-radius: var(--radius-full);">
+                Study Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes float {
+        0% { transform: translateY(0) scale(1); }
+        100% { transform: translateY(-40px) scale(1.1); }
+    }
+    .glass {
+        background: rgba(255, 255, 255, 0.03);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+</style>
+{% endblock %}
